@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="xuanzhi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>MdFlow · 墨流笔记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f2f'/%3E%3Cpath d='M16 20h32M16 32h32M16 44h20' stroke='%23fbf6ea' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./themes.css" />
+  <!-- 渲染引擎：优先本地 vendor，缺失时由 app.js 回退 CDN -->
+  <link rel="stylesheet" id="hljs-light" href="./vendor/highlight-light.min.css" onerror="this.href='https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css'" />
+  <link rel="stylesheet" id="hljs-dark" href="./vendor/highlight-dark.min.css" onerror="this.href='https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css'" />
+  <link rel="stylesheet" id="katex-css" href="./vendor/katex.min.css" onerror="this.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" title="MdFlow · 墨流笔记">
+      <span class="brand-mark">≡</span>
+      <span class="brand-name">MdFlow</span>
+      <span class="brand-sub">墨流笔记</span>
+    </div>
+
+    <div class="top-search">
+      <span class="ico">⌕</span>
+      <input id="global-search" type="search" placeholder="搜索笔记标题与内容  (Ctrl+K)" autocomplete="off" />
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="btn-import" title="导入 .md 文件或整个目录">＋ 导入</button>
+      <button class="btn ghost" id="btn-new" title="新建笔记">新建</button>
+      <button class="btn ghost" id="btn-backup" title="打包下载全部笔记">备份</button>
+      <label class="theme-pick" title="切换主题">
+        <span>◐</span>
+        <select id="theme-select" aria-label="主题"></select>
+      </label>
+      <button class="btn ghost" id="btn-settings" title="设置">⚙ 设置</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <div class="side-title">笔记库</div>
+        <button class="mini" id="btn-refresh" title="刷新">⟳</button>
+      </div>
+      <div class="side-path" id="vault-path" title="数据目录">—</div>
+      <div class="category-filter">
+        <select id="category-filter" aria-label="按类别筛选"><option value="">全部类别</option></select>
+      </div>
+      <nav id="tree" class="tree" aria-label="笔记目录树"></nav>
+      <div class="side-foot">
+        <div id="side-stats">—</div>
+        <button class="link" id="btn-examples">载入示例笔记</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="crumb" id="crumb"><span class="muted">未打开笔记</span></div>
+      <div class="toolbar" id="toolbar">
+        <div class="tb-group">
+          <button class="btn mode active" id="mode-preview" data-mode="preview">▤ 预览</button>
+          <button class="btn mode" id="mode-edit" data-mode="edit">✎ 编辑</button>
+          <button class="btn ghost" id="btn-chart" title="插入 Mermaid 图表模板并进入编辑">◈ 图表</button>
+        </div>
+        <div class="tb-group">
+          <button class="btn ghost" id="btn-translate" title="翻译选中内容或整篇">文/A 翻译</button>
+          <button class="btn ghost" id="btn-ai" title="AI 美化 / 润色 / 重写">✦ AI</button>
+          <button class="btn ghost" id="btn-export" title="下载当前 .md">导出</button>
+          <button class="btn ghost danger" id="btn-delete" title="删除当前笔记">删除</button>
+        </div>
+        <div class="tb-spacer"></div>
+        <div class="tb-group">
+          <button class="btn primary" id="btn-save" title="保存 (Ctrl+S)" hidden>保存</button>
+          <span class="save-state" id="save-state"></span>
+        </div>
+      </div>
+
+      <div class="content-wrap">
+        <section id="welcome" class="welcome">
+          <div class="welcome-inner">
+            <div class="welcome-logo">≡</div>
+            <h1>笔记仍是文件，树仍是目录</h1>
+            <p>打开任意一篇笔记即进入<strong>预览阅读模式</strong>；点击「编辑」、双击正文或按 <kbd>Ctrl+E</kbd> 进入 Markdown 源码。</p>
+            <div class="welcome-cards">
+              <div class="wcard"><b>兼容迁移</b><span>data/ 目录与 VNote、LearnData src/ 直接互拷</span></div>
+              <div class="wcard"><b>广泛渲染</b><span>公式 · Mermaid · 内嵌表单 · 40+ 语言高亮</span></div>
+              <div class="wcard"><b>翻译与 AI</b><span>多个免费翻译源 + 任意 OpenAI 兼容 LLM</span></div>
+              <div class="wcard"><b>配置持久化</b><span>主题、目录、服务 Key 保存到 config.json</span></div>
+            </div>
+            <div class="welcome-actions">
+              <button class="btn primary" id="welcome-import">导入笔记</button>
+              <button class="btn" id="welcome-examples">载入示例笔记</button>
+            </div>
+          </div>
+        </section>
+
+        <article id="preview" class="markdown-body" hidden></article>
+        <div id="editor-wrap" class="editor-wrap" hidden>
+          <textarea id="editor" spellcheck="false" placeholder="在这里写 Markdown…"></textarea>
+          <div class="editor-status">
+            <span id="editor-info">—</span>
+            <span class="muted">Ctrl+S 保存 · Ctrl+P 预览 · Tab 插入两空格</span>
+          </div>
+        </div>
+        <div id="float-edit" class="float-edit" hidden title="进入源码编辑 (Ctrl+E)">✎ 编辑</div>
+      </div>
+    </main>
+
+    <aside class="toc-panel" id="toc-panel">
+      <div class="toc-head"><span>本页目录</span><button class="mini" id="btn-toc-close">›</button></div>
+      <nav id="toc"></nav>
+      <div class="toc-meta" id="toc-meta"></div>
+    </aside>
+  </div>
+
+  <!-- 通用模态框 -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button class="mini" id="modal-close" title="关闭 (Esc)">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

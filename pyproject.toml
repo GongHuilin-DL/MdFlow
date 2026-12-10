@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdflow"
+version = "1.0.0"
+description = "Local Markdown notebook with a plain .md directory tree, compatible with VNote and LearnData"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "MdFlow contributors" }]
+keywords = ["markdown", "notebook", "vuepress", "vnote", "local-first", "latex", "mermaid"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+mdflow = "mdflow.server:main"
+
+[project.urls]
+Homepage = "https://github.com/YOUR_GITHUB_ID/mdflow"
+Repository = "https://github.com/YOUR_GITHUB_ID/mdflow"
+Issues = "https://github.com/YOUR_GITHUB_ID/mdflow/issues"
+
+[tool.setuptools]
+packages = ["mdflow"]
+
+[tool.setuptools.package-data]
+mdflow = ["web/*.html", "web/*.css", "web/*.js", "web/vendor/*"]

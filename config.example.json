@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "vault": "",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "token": "",
+    "open_browser": true
+  },
+  "network": {
+    "proxy": {
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 7890
+    }
+  },
+  "ui": {
+    "theme": "xuanzhi",
+    "font_size": 16,
+    "sidebar_width": 272,
+    "show_toc": true,
+    "default_mode": "preview",
+    "auto_save_draft": true
+  },
+  "render": {
+    "source": "auto",
+    "cdn": "https://cdn.jsdelivr.net/npm",
+    "allow_html_forms": true,
+    "allow_inline_script": false,
+    "math_delimiters": "all",
+    "mermaid_theme": "default"
+  },
+  "translate": {
+    "default_provider": "mymemory",
+    "target_lang": "zh-CN",
+    "source_lang": "auto",
+    "timeout": 20,
+    "providers": {
+      "mymemory": {
+        "endpoint": "https://api.mymemory.translated.net/get",
+        "api_key": ""
+      },
+      "google": {
+        "endpoint": "https://translate.googleapis.com/translate_a/single",
+        "api_key": ""
+      },
+      "libretranslate": {
+        "endpoint": "https://libretranslate.com/translate",
+        "api_key": ""
+      },
+      "lingva": {
+        "endpoint": "https://lingva.ml/api/v1",
+        "api_key": ""
+      },
+      "baidu": {
+        "endpoint": "https://fanyi-api.baidu.com/api/trans/vip/translate",
+        "api_key": ""
+      },
+      "youdao": {
+        "endpoint": "https://openapi.youdao.com/api",
+        "api_key": ""
+      },
+      "caiyun": {
+        "endpoint": "https://api.interpreter.caiyunai.com/v1/translator",
+        "api_key": ""
+      },
+      "deepl": {
+        "endpoint": "https://api-free.deepl.com/v2/translate",
+        "api_key": ""
+      },
+      "azure": {
+        "endpoint": "https://api.cognitive.microsofttranslator.com/translate",
+        "api_key": ""
+      },
+      "custom": {
+        "endpoint": "",
+        "api_key": ""
+      }
+    }
+  },
+  "llm": {
+    "active_profile": "ollama",
+    "timeout": 120,
+    "profiles": {
+      "openai": {
+        "name": "OpenAI",
+        "type": "openai",
+        "base_url": "https://api.openai.com/v1",
+        "api_key": "",
+        "model": "gpt-4o-mini",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "deepseek": {
+        "name": "DeepSeek",
+        "type": "openai",
+        "base_url": "https://api.deepseek.com/v1",
+        "api_key": "",
+        "model": "deepseek-chat",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "moonshot": {
+        "name": "Moonshot / Kimi",
+        "type": "openai",
+        "base_url": "https://api.moonshot.cn/v1",
+        "api_key": "",
+        "model": "moonshot-v1-8k",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "qwen": {
+        "name": "阿里云百炼 / 通义千问",
+        "type": "openai",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "api_key": "",
+        "model": "qwen-plus",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "zhipu": {
+        "name": "智谱 GLM",
+        "type": "openai",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4",
+        "api_key": "",
+        "model": "glm-4-flash",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "hunyuan": {
+        "name": "腾讯混元",
+        "type": "openai",
+        "base_url": "https://api.hunyuan.cloud.tencent.com/v1",
+        "api_key": "",
+        "model": "hunyuan-turbos-latest",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "qianfan": {
+        "name": "百度千帆 / 文心",
+        "type": "openai",
+        "base_url": "https://qianfan.baidubce.com/v2",
+        "api_key": "",
+        "model": "ernie-3.5-8k",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "ark": {
+        "name": "火山方舟 / 豆包",
+        "type": "openai",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+        "api_key": "",
+        "model": "doubao-seed-2-1-pro-260915",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "siliconflow": {
+        "name": "硅基流动 SiliconFlow",
+        "type": "openai",
+        "base_url": "https://api.siliconflow.cn/v1",
+        "api_key": "",
+        "model": "deepseek-ai/DeepSeek-V3",
+        "temperature": 0.3,
+        "need_key": true
+      },
+      "ollama": {
+        "name": "Ollama（本地）",
+        "type": "openai",
+        "base_url": "http://127.0.0.1:11434/v1",
+        "api_key": "",
+        "model": "qwen2.5:7b",
+        "temperature": 0.3,
+        "need_key": false
+      },
+      "lmstudio": {
+        "name": "LM Studio（本地）",
+        "type": "openai",
+        "base_url": "http://127.0.0.1:1234/v1",
+        "api_key": "",
+        "model": "local-model",
+        "temperature": 0.3,
+        "need_key": false
+      },
+      "vllm": {
+        "name": "vLLM / LocalAI（本地）",
+        "type": "openai",
+        "base_url": "http://127.0.0.1:8000/v1",
+        "api_key": "",
+        "model": "local-model",
+        "temperature": 0.3,
+        "need_key": false
+      },
+      "llamacpp": {
+        "name": "llama.cpp server（本地）",
+        "type": "openai",
+        "base_url": "http://127.0.0.1:8080/v1",
+        "api_key": "",
+        "model": "local-model",
+        "temperature": 0.3,
+        "need_key": false
+      }
+    },
+    "custom_instruction": ""
+  },
+  "import": {
+    "ignore_dirs": [
+      "vx_assets",
+      "vx_notebook",
+      "recycle_bin",
+      ".git",
+      ".github",
+      ".vuepress",
+      "node_modules",
+      ".mdflow",
+      "__pycache__"
+    ],
+    "extensions": [
+      ".md",
+      ".markdown",
+      ".mdown",
+      ".txt"
+    ],
+    "conflict": "skip",
+    "keep_top_dir": true,
+    "category_mode": "auto",
+    "strip_space_in_filename": false,
+    "path_map": {}
+  }
+}

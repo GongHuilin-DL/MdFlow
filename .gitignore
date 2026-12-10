@@ -1,0 +1,35 @@
+# MdFlow · 不提交本机配置、数据与缓存
+config.json
+config.json.tmp
+data/
+*.bak
+*.tmp
+PUBLISH.md
+PUBLISH.en.md
+TEST_REPORT.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+
+# 前端离线资源（体积大，按需用 scripts/fetch_vendor.py 下载，不进仓库）
+mdflow/web/vendor/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 测试与临时
+_smoke*/
+*.log

@@ -1,0 +1,137 @@
+/* MdFlow · 主题变量表。切换 html[data-theme] 即可即时换肤。 */
+
+:root, html[data-theme="xuanzhi"] {
+  --bg:#f7f3e8; --bg-soft:#efe9d9; --bg-elev:#fffdf6; --sidebar-bg:#f2ecdd;
+  --topbar-bg:#fbf7ec; --editor-bg:#fffdf6;
+  --fg:#33302a; --fg-muted:#857d6c; --border:#ded5be;
+  --accent:#8c2f2f; --accent-weak:rgba(140,47,47,.09); --sel:rgba(140,47,47,.18);
+  --scrollbar:#cfc4a9; --code-bg:#f1ebdb; --code-fg:#38342c;
+  --code-inline-bg:#ece3cf; --mark-bg:#f5e27a; --danger:#b52a2a;
+  --shadow:0 8px 28px rgba(60,45,20,.14);
+}
+html[data-theme="light"] {
+  --bg:#ffffff; --bg-soft:#f6f7f9; --bg-elev:#ffffff; --sidebar-bg:#fafbfc;
+  --topbar-bg:#ffffff; --editor-bg:#ffffff;
+  --fg:#24292f; --fg-muted:#6e7781; --border:#d8dee4;
+  --accent:#0969da; --accent-weak:rgba(9,105,218,.09); --sel:rgba(9,105,218,.18);
+  --scrollbar:#c9d1d9; --code-bg:#f6f8fa; --code-fg:#24292f;
+  --code-inline-bg:#eff2f5; --mark-bg:#fff3a3; --danger:#cf222e;
+  --shadow:0 8px 28px rgba(31,35,40,.14);
+}
+html[data-theme="github-light"] {
+  --bg:#ffffff; --bg-soft:#f6f8fa; --bg-elev:#ffffff; --sidebar-bg:#f6f8fa;
+  --topbar-bg:#ffffff; --editor-bg:#ffffff;
+  --fg:#1f2328; --fg-muted:#656d76; --border:#d1d9e0;
+  --accent:#0969da; --accent-weak:rgba(9,105,218,.1); --sel:rgba(9,105,218,.18);
+  --scrollbar:#c8d1da; --code-bg:#f6f8fa; --code-fg:#1f2328;
+  --code-inline-bg:#eaeef2; --mark-bg:#fff8c5; --danger:#cf222e;
+  --shadow:0 8px 28px rgba(31,35,40,.13);
+}
+html[data-theme="sepia"] {
+  --bg:#f4ecd8; --bg-soft:#eadfc5; --bg-elev:#fbf5e6; --sidebar-bg:#eee3c9;
+  --topbar-bg:#f7f0dd; --editor-bg:#fbf5e6;
+  --fg:#4b3b2a; --fg-muted:#8a765c; --border:#d9c9a8;
+  --accent:#9a5b25; --accent-weak:rgba(154,91,37,.11); --sel:rgba(154,91,37,.18);
+  --scrollbar:#cfb98f; --code-bg:#ece0c4; --code-fg:#4b3b2a;
+  --code-inline-bg:#e6d7b8; --mark-bg:#f0d978; --danger:#a33a2b;
+  --shadow:0 8px 28px rgba(90,65,30,.16);
+}
+html[data-theme="eye-care"] {
+  --bg:#e9f2e4; --bg-soft:#dcebd4; --bg-elev:#f3f9ef; --sidebar-bg:#e2eeda;
+  --topbar-bg:#eff7ea; --editor-bg:#f3f9ef;
+  --fg:#2f4032; --fg-muted:#6d806e; --border:#c4d8bd;
+  --accent:#2f7a4c; --accent-weak:rgba(47,122,76,.1); --sel:rgba(47,122,76,.18);
+  --scrollbar:#b4cdaa; --code-bg:#dfeed7; --code-fg:#2f4032;
+  --code-inline-bg:#d3e6c9; --mark-bg:#e8e59b; --danger:#b4472f;
+  --shadow:0 8px 28px rgba(40,80,45,.14);
+}
+html[data-theme="sakura"] {
+  --bg:#fdf3f5; --bg-soft:#f8e7ec; --bg-elev:#fffafc; --sidebar-bg:#fbeef1;
+  --topbar-bg:#fff7f9; --editor-bg:#fffafc;
+  --fg:#463038; --fg-muted:#9a7a86; --border:#ecd4dc;
+  --accent:#c2547c; --accent-weak:rgba(194,84,124,.1); --sel:rgba(194,84,124,.18);
+  --scrollbar:#e3c2ce; --code-bg:#f9ebef; --code-fg:#463038;
+  --code-inline-bg:#f5dfe6; --mark-bg:#ffe3a8; --danger:#b8374d;
+  --shadow:0 8px 28px rgba(120,50,75,.13);
+}
+html[data-theme="solarized-light"] {
+  --bg:#fdf6e3; --bg-soft:#eee8d5; --bg-elev:#fffbf0; --sidebar-bg:#f3ecd8;
+  --topbar-bg:#fbf5e3; --editor-bg:#fffbf0;
+  --fg:#657b83; --fg-muted:#93a1a1; --border:#ded3b6;
+  --accent:#268bd2; --accent-weak:rgba(38,139,210,.12); --sel:rgba(38,139,210,.2);
+  --scrollbar:#d3c9a9; --code-bg:#eee8d5; --code-fg:#586e75;
+  --code-inline-bg:#e6ddc3; --mark-bg:#f5e6a3; --danger:#dc322f;
+  --shadow:0 8px 28px rgba(80,70,40,.14);
+}
+html[data-theme="dark"] {
+  --bg:#16181d; --bg-soft:#20232a; --bg-elev:#1c1f25; --sidebar-bg:#191c22;
+  --topbar-bg:#1b1e24; --editor-bg:#191c22;
+  --fg:#e6e8ec; --fg-muted:#9298a5; --border:#333844;
+  --accent:#e0685f; --accent-weak:rgba(224,104,95,.14); --sel:rgba(224,104,95,.26);
+  --scrollbar:#3c4250; --code-bg:#22262f; --code-fg:#d7dae0;
+  --code-inline-bg:#2b303a; --mark-bg:#8a7433; --danger:#f07171;
+  --shadow:0 10px 34px rgba(0,0,0,.45);
+}
+html[data-theme="github-dark"] {
+  --bg:#0d1117; --bg-soft:#161b22; --bg-elev:#161b22; --sidebar-bg:#010409;
+  --topbar-bg:#010409; --editor-bg:#0d1117;
+  --fg:#e6edf3; --fg-muted:#8b949e; --border:#30363d;
+  --accent:#58a6ff; --accent-weak:rgba(88,166,255,.13); --sel:rgba(88,166,255,.25);
+  --scrollbar:#3d444d; --code-bg:#161b22; --code-fg:#e6edf3;
+  --code-inline-bg:#262c36; --mark-bg:#7a6a2d; --danger:#f85149;
+  --shadow:0 10px 34px rgba(0,0,0,.5);
+}
+html[data-theme="nord"] {
+  --bg:#2e3440; --bg-soft:#3b4252; --bg-elev:#353b49; --sidebar-bg:#292e39;
+  --topbar-bg:#292e39; --editor-bg:#2e3440;
+  --fg:#eceff4; --fg-muted:#a6adbb; --border:#434c5e;
+  --accent:#88c0d0; --accent-weak:rgba(136,192,208,.13); --sel:rgba(136,192,208,.25);
+  --scrollbar:#4c566a; --code-bg:#3b4252; --code-fg:#eceff4;
+  --code-inline-bg:#434c5e; --mark-bg:#a07b3f; --danger:#bf616a;
+  --shadow:0 10px 34px rgba(0,0,0,.4);
+}
+html[data-theme="gruvbox"] {
+  --bg:#282828; --bg-soft:#32302f; --bg-elev:#3c3836; --sidebar-bg:#242424;
+  --topbar-bg:#242424; --editor-bg:#282828;
+  --fg:#ebdbb2; --fg-muted:#a89984; --border:#504945;
+  --accent:#fabd2f; --accent-weak:rgba(250,189,47,.13); --sel:rgba(250,189,47,.24);
+  --scrollbar:#5a524c; --code-bg:#32302f; --code-fg:#ebdbb2;
+  --code-inline-bg:#3c3836; --mark-bg:#8a7025; --danger:#fb4934;
+  --shadow:0 10px 34px rgba(0,0,0,.45);
+}
+html[data-theme="catppuccin"] {
+  --bg:#1e1e2e; --bg-soft:#262637; --bg-elev:#29293d; --sidebar-bg:#181825;
+  --topbar-bg:#181825; --editor-bg:#1e1e2e;
+  --fg:#cdd6f4; --fg-muted:#a6adc8; --border:#3b3d52;
+  --accent:#cba6f7; --accent-weak:rgba(203,166,247,.13); --sel:rgba(203,166,247,.24);
+  --scrollbar:#45475a; --code-bg:#262637; --code-fg:#cdd6f4;
+  --code-inline-bg:#313244; --mark-bg:#8a6f3d; --danger:#f38ba8;
+  --shadow:0 10px 34px rgba(0,0,0,.45);
+}
+html[data-theme="solarized-dark"] {
+  --bg:#002b36; --bg-soft:#073642; --bg-elev:#073642; --sidebar-bg:#00252e;
+  --topbar-bg:#00252e; --editor-bg:#002b36;
+  --fg:#93a1a1; --fg-muted:#657b83; --border:#0b4a58;
+  --accent:#2aa198; --accent-weak:rgba(42,161,152,.14); --sel:rgba(42,161,152,.25);
+  --scrollbar:#0d5060; --code-bg:#073642; --code-fg:#93a1a1;
+  --code-inline-bg:#0a4552; --mark-bg:#7d702f; --danger:#dc322f;
+  --shadow:0 10px 34px rgba(0,0,0,.4);
+}
+html[data-theme="deep-blue"] {
+  --bg:#0c1830; --bg-soft:#142442; --bg-elev:#122040; --sidebar-bg:#0a142a;
+  --topbar-bg:#0a142a; --editor-bg:#0c1830;
+  --fg:#dbe7fb; --fg-muted:#8ba0c4; --border:#263a60;
+  --accent:#4fa3ff; --accent-weak:rgba(79,163,255,.14); --sel:rgba(79,163,255,.26);
+  --scrollbar:#2b416c; --code-bg:#142442; --code-fg:#dbe7fb;
+  --code-inline-bg:#1c3157; --mark-bg:#7a6a2c; --danger:#ff6b6b;
+  --shadow:0 10px 34px rgba(0,0,0,.45);
+}
+
+/* 暗色主题下 KaTeX / mermaid 保持可读性 */
+html[data-theme="dark"] .markdown-body .mermaid,
+html[data-theme="github-dark"] .markdown-body .mermaid,
+html[data-theme="nord"] .markdown-body .mermaid,
+html[data-theme="gruvbox"] .markdown-body .mermaid,
+html[data-theme="catppuccin"] .markdown-body .mermaid,
+html[data-theme="solarized-dark"] .markdown-body .mermaid,
+html[data-theme="deep-blue"] .markdown-body .mermaid { filter: invert(.88) hue-rotate(180deg); }
